@@ -10,12 +10,12 @@ CREATE TABLE if not exists tb_alunos   (
 
 CREATE TABLE if not exists tb_notas (
  id_notas INT NOT NULL PRIMARY KEY auto_increment,
- aluno_id INT,
  disciplina VARCHAR(10),
  nota01 FLOAT(10),
  nota02 FLOAT(10),
+ nota03 FLOAT(10),
  media FLOAT(10),
- id_aluno INT
+ id_aluno INT 
 );
 
 
