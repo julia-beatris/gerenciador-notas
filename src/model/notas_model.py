@@ -1,11 +1,12 @@
 from src.database.conexao import Conexao
 
+
 class Notas:
     def __init__(self):
         pass
 
     @staticmethod
-    def incluir(aluno_id:int, disciplina:str, nota01: float, nota02:float, nota03: float, media:float) -> int:
+    def incluir(id_aluno:int, disciplina:str, nota01: float, nota02:float, nota03: float, media:float) -> int:
         conexao, cursor = Conexao().conectar()
         if conexao == None:
             print("Erro ao tentar conectar!!")
@@ -13,10 +14,10 @@ class Notas:
         try:
             cursor.execute("""
                 INSERT INTO tb_notas
-                (aluno_id, disciplina, nota01, nota02, nota03, media)
+                (id_aluno, disciplina, nota01, nota02, nota03, media)
                 VALUES(%s,%s,%s,%s,%s,%s);
                 """,
-                [aluno_id, disciplina, nota01, nota02, nota03, media ])
+                [ id_aluno, disciplina, nota01, nota02, nota03, media ])
             
             id_notas = cursor.lastrowid
             conexao.commit()
@@ -30,18 +31,18 @@ class Notas:
 
 
     @staticmethod
-    def recuperar_todos(aluno_id:int, disciplina:str, nota01: float, nota02:float, nota03: float, media:float, id_aluno:int)->list:
+    def recuperar_todos( id_aluno:str)->list:
         conexao, cursor = Conexao().conectar()
         if conexao == None:
             print("Erro ao tentar conectar!!")
             return False
         try:
             cursor.execute("""
-                SELECT aluno_id, disciplina, nota01, nota02, nota03, media, id_aluno
+                SELECT disciplina, nota01, nota02, nota03, media
                 FROM tb_notas
                 WHERE id_aluno =%s;
                 """,
-                [aluno_id, disciplina, nota01, nota02, nota03, media, id_aluno])
+                [ id_aluno])
             
             notas = cursor.fetchall()
             conexao.close()
@@ -53,17 +54,17 @@ class Notas:
 
 
     @staticmethod
-    def excluir (id_despesa:str) -> bool:
+    def excluir (id_notas:str) -> bool:
         conexao,cursor =Conexao().conectar()
         if conexao == None:
                     print("Erro ao tentar conectar!!")
                     return False
     
         try:
-            cursor.execute("""  DELETE FROM tb_despesa
-                                WHERE id_despesa =%s;
+            cursor.execute("""  DELETE FROM tb_notas
+                                WHERE id_notas =%s;
                             """,
-                            [id_despesa])
+                            [id_notas])
                 
             conexao.commit()
             conexao.close()
