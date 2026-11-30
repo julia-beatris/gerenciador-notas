@@ -14,6 +14,7 @@ CREATE TABLE if not exists tb_notas (
  disciplina VARCHAR(10),
  nota01 FLOAT(10),
  nota02 FLOAT(10),
+ nota03 FLOAT(10),
  media FLOAT(10),
  id_aluno INT
 );
