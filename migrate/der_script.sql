@@ -24,6 +24,8 @@ CREATE TABLE if not exists tb_professores (
  nome_professor VARCHAR(30),
  email VARCHAR(25),
  senha INT
+ senha02 INT
+ disciplina VARCHAR(50)
 );
 
 

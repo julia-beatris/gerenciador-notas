@@ -88,7 +88,7 @@ class CadastroProfessorView(ft.View):
 
         self.campo_disciplina = ft.TextField(
             hint_text="Ex: Banco de dados e Python",
-            password=True,
+            #password=True,
             #can_reveal_password=True,
             bgcolor="#0f172a",
             border_color="#334155",
@@ -102,7 +102,8 @@ class CadastroProfessorView(ft.View):
                                         icon=ft.Icons.PERSON_ADD,
                                         bgcolor="#54A4FF",
                                         color="#ffffff",
-                                        height=40,)
+                                        height=40,
+                                        on_click=self.cadastrar)
 
 
         self.botao_login = ft.TextButton(
@@ -141,10 +142,12 @@ class CadastroProfessorView(ft.View):
         nome = self.campo_nome.value
         email = self.campo_email.value
         senha = self.campo_senha.value
+        senha_novamente= self.campo_senha_novamente.value
+        disciplina = self.campo_disciplina.value
 
-        resultado= Professores().cadastrar(nome,email,senha)
+        resultado= Professores().cadastrar(nome,email,senha, senha_novamente,disciplina)
 
-        if nome == "" or email== "" or senha=="":
+        if nome == "" or email== "" or senha=="" or senha_novamente=="" or disciplina=="":
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Preencha todos os campos!!",color="#000000"),bgcolor="#edfabe"))
             return
             

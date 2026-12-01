@@ -5,7 +5,7 @@ class Professores:
         pass
 
     @staticmethod
-    def cadastrar(nome_professor:str, email:str, senha:int) -> bool:
+    def cadastrar(nome_professor:str, email:str, senha:int, senha02:int, disciplina:str) -> bool:
         conexao,cursor = Conexao().conectar()
 
         try:
@@ -14,10 +14,10 @@ class Professores:
                 return False
             
             cursor.execute("""
-                            INSERT INTO tb_professores (nome_professor, email, senha)
-                            VALUES(%s, %s,%s)
+                            INSERT INTO tb_professores (nome_professor, email, senha, senha02, disciplina)
+                            VALUES(%s, %s,%s,%s,%s)
                         """,
-                        [nome_professor, email, senha])
+                        [nome_professor, email, senha, senha02,disciplina])
 
             conexao.commit()
             conexao.close()
@@ -29,7 +29,7 @@ class Professores:
             return False
 
     @staticmethod
-    def verificar(nome_professor:str, email:str, senha:str) -> dict:
+    def verificar(nome_professor:str, email:str, senha:str, senha02: str, disciplina: str) -> dict:
         conexao,cursor = Conexao().conectar()
 
         if conexao == None:
@@ -41,8 +41,10 @@ class Professores:
                          where nome_professor = %s
                          and email = %s
                          and senha = %s
+                         and senha02 = %s
+                         and disciplina = %s
                         """,
-                        [nome_professor, email, senha])
+                        [nome_professor, email, senha, senha02, disciplina])
 
         resultado= cursor.fetchone()
 
