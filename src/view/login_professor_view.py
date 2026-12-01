@@ -7,11 +7,20 @@ class ProfessoresLoginView(ft.View):
 
         self.pagina= pagina
         self.route= "/login"
-        
+
+        self.bgcolor = "#0f172a"
         self.vertical_alignment="CENTER"
-        logo=ft.Image("documents/LOGO SITE.png",width=500,height=200)
-        titulo= ft.Text(value="Login do Professor",weight="bold",font_family="arial")
-        subtitulo= ft.Text(value="Entre com seu e-mail institucional e senha")
+        logo=ft.Image("documents/logo_projeto_notas.png",width=600,height=300)
+        titulo= ft.Text(value="Login do Professor",color="#ffffff",
+                                  font_family= "Arial",
+                                  weight=ft.FontWeight.BOLD,
+                                  size= 25)
+        subtitulo= ft.Text(value="Entre com seu e-mail institucional e senha", color="#cccbcb",
+                                          font_family= "Arial",
+                                          size= 13)
+        subtitulo_cad = ft.Text(value="Não possui cadastro docente?", color="#cccbcb",
+                                          font_family= "Arial",
+                                          size= 13)
                 
        
                 
@@ -46,6 +55,7 @@ class ProfessoresLoginView(ft.View):
                                                )
                 
         self.botao_cadastro = ft.TextButton(
+             on_click=self.ir_para_cadastro,
                 content=ft.Text(
                 "Cadastrar o Professor",
                 color="#94a3b8",
@@ -56,7 +66,7 @@ class ProfessoresLoginView(ft.View):
                 ),))
 
         
-        self.controls=[]
+        self.controls=[logo, titulo, subtitulo,self.campo_email, self.campo_senha, self.botao_logar,subtitulo_cad,self.botao_cadastro]
 
     async def logar(self):
             email= self.campo_usuario.value

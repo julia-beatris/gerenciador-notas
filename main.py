@@ -24,7 +24,7 @@ def main(pagina:ft.Page):
          tela_cadastro_professor = CadastroProfessorView(pagina)
          pagina.views.append(tela_cadastro_professor)
 
-      if pagina.route == "/cadastro":
+      if pagina.route == "/login":
          tela_login_professor = ProfessoresLoginView(pagina)
          pagina.views.append(tela_login_professor)
                 
