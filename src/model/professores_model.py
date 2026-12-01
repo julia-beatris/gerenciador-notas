@@ -29,7 +29,7 @@ class Professores:
             return False
 
     @staticmethod
-    def verificar(nome_professor:str, email:str, senha:str, senha02: str, disciplina: str) -> dict:
+    def verificar( email:str, senha:str) -> dict:
         conexao,cursor = Conexao().conectar()
 
         if conexao == None:
@@ -38,13 +38,11 @@ class Professores:
 
         cursor.execute("""
                          select nome_professor, email, senha from tb_professores
-                         where nome_professor = %s
-                         and email = %s
+                         where  email = %s
                          and senha = %s
-                         and senha02 = %s
-                         and disciplina = %s
+                         
                         """,
-                        [nome_professor, email, senha, senha02, disciplina])
+                        [ email, senha])
 
         resultado= cursor.fetchone()
 

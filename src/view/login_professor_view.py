@@ -22,7 +22,7 @@ class ProfessoresLoginView(ft.View):
                                           font_family= "Arial",
                                           size= 13)
                 
-       
+      
                 
         # Centraliza os componentes horizontalmente
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
@@ -52,10 +52,11 @@ class ProfessoresLoginView(ft.View):
                                                bgcolor="#54A4FF",
                                                color="#ffffff",
                                                height=40,
+                                               on_click=self.logar
                                                )
                 
         self.botao_cadastro = ft.TextButton(
-             on_click=self.ir_para_cadastro,
+                
                 content=ft.Text(
                 "Cadastrar o Professor",
                 color="#94a3b8",
@@ -69,7 +70,7 @@ class ProfessoresLoginView(ft.View):
         self.controls=[logo, titulo, subtitulo,self.campo_email, self.campo_senha, self.botao_logar,subtitulo_cad,self.botao_cadastro]
 
     async def logar(self):
-            email= self.campo_usuario.value
+            email= self.campo_email.value
             senha= self.campo_senha.value
 
             resultado= Professores().verificar(email,senha)
@@ -82,14 +83,14 @@ class ProfessoresLoginView(ft.View):
             if resultado: 
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!",color="#000000"),bgcolor="#befacb"))
                 self.pagina.session.store.set("usuario_logado",resultado)
-                await self.ir_para_cadastro()
+                #await self.ir_para_cadastro()
             
             else:
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Erro ao fazer o login.Entre em contato com o adiministrador!!",color="#000000"),bgcolor="#ffb2b2"))
             
         
-    async def ir_para_cadastro(self):
-        await self.pagina.push_route("/cadastro")
+    #async def ir_para_cadastro(self):
+        #await self.pagina.push_route("/cadastro")
 
 
 
