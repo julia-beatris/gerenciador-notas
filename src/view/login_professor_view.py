@@ -1,0 +1,85 @@
+import flet as ft
+from src.model.professores_model import Professores
+
+class ProfessoresLoginView(ft.View):
+    def __init__(self,pagina:ft.Page):
+        super().__init__()
+
+        self.pagina= pagina
+        self.route= "/login"
+        
+        self.vertical_alignment="CENTER"
+        logo=ft.Image("documents/LOGO SITE.png",width=500,height=200)
+        titulo= ft.Text(value="Login do Professor",weight="bold",font_family="arial")
+        subtitulo= ft.Text(value="Entre com seu e-mail institucional e senha")
+                
+       
+                
+        # Centraliza os componentes horizontalmente
+        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        
+            
+        
+        self.campo_email= ft.TextField(label="E-mail do Professor",
+                                        bgcolor="#0f172a",
+                                        border_color="#334155",
+                                        focused_border_color="#3b82f6",
+                                        color="#f8fafc",
+                                        label_style=ft.TextStyle(color="#94a3b8"),
+                                        border_radius=10,
+                                        )
+        
+        self.campo_senha= ft.TextField(label="Senha",
+                                         bgcolor="#0f172a",
+                                        border_color="#334155",
+                                        focused_border_color="#3b82f6",
+                                        color="#f8fafc",
+                                        label_style=ft.TextStyle(color="#94a3b8"),
+                                        border_radius=10,
+                                        can_reveal_password=True,)
+        
+        self.botao_logar= ft.Button(content="Entrar como professor",
+                                               icon=ft.Icons.PERSON_ADD,
+                                               bgcolor="#54A4FF",
+                                               color="#ffffff",
+                                               height=40,
+                                               )
+                
+        self.botao_cadastro = ft.TextButton(
+                content=ft.Text(
+                "Cadastrar o Professor",
+                color="#94a3b8",
+                size=13,
+                style=ft.TextStyle(
+                    decoration=ft.TextDecoration.UNDERLINE,
+                    decoration_color="#94a3b8",
+                ),))
+
+        
+        self.controls=[]
+
+    async def logar(self):
+            email= self.campo_usuario.value
+            senha= self.campo_senha.value
+
+            resultado= Professores().verificar(email,senha)
+
+            if email == "" or senha== "":
+                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Preencha todos os campos!!",color="#000000"),bgcolor="#edfabe"))
+                return 
+
+            
+            if resultado: 
+                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!",color="#000000"),bgcolor="#befacb"))
+                self.pagina.session.store.set("usuario_logado",resultado)
+                await self.ir_para_cadastro()
+            
+            else:
+                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Erro ao fazer o login.Entre em contato com o adiministrador!!",color="#000000"),bgcolor="#ffb2b2"))
+            
+        
+    async def ir_para_cadastro(self):
+        await self.pagina.push_route("/cadastro")
+
+
+

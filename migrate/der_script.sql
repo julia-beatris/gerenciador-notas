@@ -23,8 +23,8 @@ CREATE TABLE if not exists tb_professores (
  id_professor INT NOT NULL    PRIMARY KEY    auto_increment,
  nome_professor VARCHAR(30),
  email VARCHAR(25),
- senha INT
- senha02 INT
+ senha INT,
+ senha02 INT,
  disciplina VARCHAR(50)
 );
 
