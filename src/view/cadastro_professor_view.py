@@ -110,15 +110,17 @@ class CadastroProfessorView(ft.View):
 
 
         self.botao_login = ft.TextButton(
-        content=ft.Text(
-        "Ir para Login do Professor",
-        color="#94a3b8",
-        size=13,
-        style=ft.TextStyle(
-            decoration=ft.TextDecoration.UNDERLINE,
-            decoration_color="#94a3b8",
-        ),))
-                                        
+                on_click=self.ir_para_login,
+                content=ft.Text(
+                "Ir para Login do Professor",
+                color="#94a3b8",
+                size=13,
+                style=ft.TextStyle(
+                    decoration=ft.TextDecoration.UNDERLINE,
+                    decoration_color="#94a3b8",
+                ),))
+
+       
 
 
 

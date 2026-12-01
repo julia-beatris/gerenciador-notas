@@ -1,5 +1,6 @@
 import flet as ft 
 from src.view.cadastro_professor_view import CadastroProfessorView
+from src.view.login_professor_view import ProfessoresLoginView
 
 def main(pagina:ft.Page):
 
@@ -15,22 +16,6 @@ def main(pagina:ft.Page):
 
 
 
-   def navegacao(componente):
-      item_clicado = componente.control.selected_index
-      if item_clicado == 0:
-         pagina.navigate("/principal")
-     
-    
-
-   barra_navegacao= ft.NavigationBar(destinations=
-                              ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Principal"),
-                              #ft.NavigationBarDestination(icon=ft.Icons.CATEGORY_OUTLINED, label="Categoria"),
-                              #ft.NavigationBarDestination(icon=ft.Icons.ADD_CIRCLE_OUTLINE, label="Adicionar Despesas"),
-                              #ft.NavigationBarDestination(icon=ft.Icons.RECEIPT_LONG_OUTLINED, label="Todas Despesas"),
-                              #ft.NavigationBarDestination(icon=ft.Icons.PIE_CHART_OUTLINE, label="Despesas por Categoria"),
-                              #ft.NavigationBarDestination(icon=ft.Icons.LOGOUT_OUTLINED, label="Sair"),],
-                              on_change=navegacao)
-   
  
    def roteamento(e= None):
       pagina.views.clear()
@@ -38,6 +23,11 @@ def main(pagina:ft.Page):
       if pagina.route == "/cadastro":
          tela_cadastro_professor = CadastroProfessorView(pagina)
          pagina.views.append(tela_cadastro_professor)
+
+      if pagina.route == "/login":
+         tela_login_professor = ProfessoresLoginView(pagina)
+         pagina.views.append(tela_login_professor)
+                
        
       pagina.update()
 
