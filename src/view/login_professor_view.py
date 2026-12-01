@@ -83,14 +83,14 @@ class ProfessoresLoginView(ft.View):
             if resultado: 
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!",color="#000000"),bgcolor="#befacb"))
                 self.pagina.session.store.set("usuario_logado",resultado)
-                #await self.ir_para_cadastro()
+                await self.ir_para_login_aluno()
             
             else:
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Erro ao fazer o login.Entre em contato com o adiministrador!!",color="#000000"),bgcolor="#ffb2b2"))
             
         
-    #async def ir_para_cadastro(self):
-        #await self.pagina.push_route("/cadastro")
+    async def ir_para_login_aluno(self):
+        await self.pagina.push_route("/loginaluno")
 
 
 

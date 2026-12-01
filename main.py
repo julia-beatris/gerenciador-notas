@@ -1,6 +1,7 @@
 import flet as ft 
 from src.view.cadastro_professor_view import CadastroProfessorView
 from src.view.login_professor_view import ProfessoresLoginView
+from src.view.login_aluno_view import AlunoLoginView
 
 def main(pagina:ft.Page):
 
@@ -27,6 +28,10 @@ def main(pagina:ft.Page):
       if pagina.route == "/login":
          tela_login_professor = ProfessoresLoginView(pagina)
          pagina.views.append(tela_login_professor)
+
+      if pagina.route == "/loginaluno":
+               tela_login_aluno = AlunoLoginView(pagina)
+               pagina.views.append(tela_login_aluno)
                 
        
       pagina.update()
