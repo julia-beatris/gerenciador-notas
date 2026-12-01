@@ -16,6 +16,9 @@ class CadastroProfessorView(ft.View):
         self.vertical_alignment = ft.MainAxisAlignment.CENTER   
         self.padding = 30
 
+
+        logo=ft.Image("documents/logo_projeto_notas.png",width=600,height=300)
+
         titulo = ft.Text(value="Novo Cadastro Docente",
                           color="#ffffff",
                           font_family= "Arial",
@@ -120,7 +123,7 @@ class CadastroProfessorView(ft.View):
 
 
 
-        cor_legal = '#ffffff'
+        cor_legal = "#bebcbc"
         coluna_botoes = ft.Column(horizontal_alignment='center',
                                  controls=[ft.Text(value="Nome Completo do Professor*", color=cor_legal),
                                             (self.campo_nome),
@@ -136,7 +139,7 @@ class CadastroProfessorView(ft.View):
                                             )
 
 
-        self.controls=[titulo,subtitulo,coluna_botoes,self.botao_cadastrar, subtitulo_login,self.botao_login]
+        self.controls=[logo,titulo,subtitulo,coluna_botoes,self.botao_cadastrar, subtitulo_login,self.botao_login]
 
     def cadastrar(self):
         nome = self.campo_nome.value
