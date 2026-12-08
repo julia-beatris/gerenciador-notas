@@ -56,8 +56,10 @@ class ProfessoresLoginView(ft.View):
                                                )
                 
         self.botao_cadastro = ft.TextButton(
+                on_click=self.ir_para_cadastro_profesor,
                 
                 content=ft.Text(
+                    
                 "Cadastrar o Professor",
                 color="#94a3b8",
                 size=13,
@@ -91,6 +93,9 @@ class ProfessoresLoginView(ft.View):
         
     async def ir_para_login_aluno(self):
         await self.pagina.push_route("/loginaluno")
+
+    async def ir_para_cadastro_profesor(self):
+            await self.pagina.push_route("/cadastro")
 
 
 
