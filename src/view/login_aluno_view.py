@@ -1,5 +1,6 @@
 import flet as ft
 from src.model.professores_model import Professores
+from src.view.cadastro_aluno_view import Alunos
 
 class AlunoLoginView(ft.View):
     def __init__(self,pagina:ft.Page):
@@ -63,6 +64,7 @@ class AlunoLoginView(ft.View):
                                                )
                 
         self.botao_cadastro = ft.TextButton(
+                on_click= self.ir_para_cadastro,
                 
                 content=ft.Text(
                 "Cadastrar um novo aluno",
@@ -79,11 +81,11 @@ class AlunoLoginView(ft.View):
 
     async def logar(self):
             email= self.campo_email.value
-            senha= self.campo_senha.value
+            nome_aluno= self.campo_nome.value
 
-            resultado= Professores().verificar(email,senha)
+            resultado= Alunos().verificar(email=email,nome_aluno=nome_aluno)
 
-            if email == "" or senha== "":
+            if email == "" or nome_aluno== "":
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Preencha todos os campos!!",color="#000000"),bgcolor="#edfabe"))
                 return 
 
@@ -91,11 +93,11 @@ class AlunoLoginView(ft.View):
             if resultado: 
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!",color="#000000"),bgcolor="#befacb"))
                 self.pagina.session.store.set("usuario_logado",resultado)
-                #await self.ir_para_cadastro()
+                await self.ir_para_cadastro()
             
             else:
                 self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Erro ao fazer o login.Entre em contato com o adiministrador!!",color="#000000"),bgcolor="#ffb2b2"))
             
         
-    #async def ir_para_cadastro(self):
-        #await self.pagina.push_route("/cadastro")
+    async def ir_para_cadastro(self):
+        await self.pagina.push_route("/cadastroaluno")
