@@ -29,21 +29,20 @@ class Alunos:
             return False
 
     @staticmethod
-    def verificar(nome_aluno:str, email:str) -> dict:
-        conexao,cursor = Conexao().conectar()
+    def verificar(nome_aluno: str, email: str) -> dict:
+        conexao, cursor = Conexao().conectar()
 
         if conexao == None:
             print("Erro ao tentar conectar!!")
             return None
 
         cursor.execute("""
-                         select nome_aluno, email from tb_alunos
-                         where nome_aluno = %s
-                         and email = %s
-                        """,
-                        [nome_aluno, email])
+            select * from tb_alunos
+            where nome_aluno = %s
+            and email = %s
+        """, [nome_aluno, email])
 
-        resultado= cursor.fetchone()
+        resultado = cursor.fetchone()
 
         conexao.close()
         return resultado

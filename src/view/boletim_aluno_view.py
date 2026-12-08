@@ -1,9 +1,11 @@
 import flet as ft
 from src.model.notas_model import Notas
 
+
 class CadastronotasView(ft.View):
-    def __init__(self, pagina: ft.Page, aluno: tuple = (1, "Aluno Teste", "3 ano B")):
+    def __init__(self, pagina: ft.Page):
         super().__init__()
+
         self.pagina = pagina
         self.route = "/cadastronotas"
         self.bgcolor = "#090d16"
@@ -12,14 +14,39 @@ class CadastronotasView(ft.View):
         self.padding = 30
         self.scroll = ft.ScrollMode.AUTO
 
-        # Dados do aluno
-        self.aluno_id = aluno[0]
-        self.nome_aluno = aluno[1]
-        self.turma = aluno[2]
+        aluno = self.pagina.session.store.get("aluno_selecionado") or {
+            "id_aluno": 1,
+            "nome_aluno": "Aluno Teste",
+            "turma": "3 ano B",
+        }
+        print("DADOS DO ALUNO VINDOS DO BANCO:", aluno)
 
-        # Cabeçalho do Aluno (Avatar com inicial + Badges de ID e Turma)
+        # Busca o ID e a Turma aceitando diferentes variações de nomes de colunas
+        self.aluno_id = (
+            aluno.get("id_aluno")
+            or aluno.get("id_alunos")
+            or aluno.get("id")
+            or aluno.get("cod_aluno")
+        )
+        self.nome_aluno = (
+            aluno.get("nome_aluno")
+            or aluno.get("nome")
+            or aluno.get("aluno")
+            or "Aluno"
+        )
+        self.turma = (
+            aluno.get("turma")
+            or aluno.get("turma_aluno")
+            or aluno.get("serie")
+            or aluno.get("sala")
+            or aluno.get("ano")
+            or "Sem turma"
+        )
+
+        inicial = self.nome_aluno[0].upper() if self.nome_aluno else "A"
+
         self.avatar = ft.Container(
-            content=ft.Text(self.nome_aluno[0].upper(), size=20, weight=ft.FontWeight.BOLD, color="#93c5fd"),
+            content=ft.Text(inicial, size=20, weight=ft.FontWeight.BOLD, color="#93c5fd"),
             width=48,
             height=48,
             bgcolor="#172554",
@@ -35,7 +62,7 @@ class CadastronotasView(ft.View):
             color="#f8fafc",
         )
 
-        self.badges_aluno = ft.Row(
+        self.info_aluno = ft.Row(
             spacing=8,
             controls=[
                 ft.Container(
@@ -53,7 +80,6 @@ class CadastronotasView(ft.View):
             ],
         )
 
-        # Campos do formulário estilizados e alinhados
         self.disciplina = ft.TextField(
             label="Disciplina",
             hint_text="Ex: Programação Orientada a Objetos",
@@ -95,7 +121,6 @@ class CadastronotasView(ft.View):
             expand=True,
         )
 
-        # Botão Salvar estilizado
         self.botao_salvar = ft.Container(
             content=ft.Row(
                 alignment=ft.MainAxisAlignment.CENTER,
@@ -112,7 +137,6 @@ class CadastronotasView(ft.View):
             on_click=self.salvar,
         )
 
-        # Tabela com cabeçalho destacado e largura total
         self.tabela = ft.DataTable(
             expand=True,
             heading_row_color="#162033",
@@ -143,7 +167,7 @@ class CadastronotasView(ft.View):
                             spacing=14,
                             controls=[
                                 self.avatar,
-                                ft.Column(spacing=4, controls=[self.badges_aluno, self.titulo]),
+                                ft.Column(spacing=4, controls=[self.info_aluno, self.titulo]),
                             ],
                         ),
                         ft.Divider(color="#1e293b"),
@@ -160,28 +184,36 @@ class CadastronotasView(ft.View):
         ]
 
         self.carregar_notas()
+
     def carregar_notas(self):
         self.tabela.rows.clear()
         dados = Notas.recuperar_todos(self.aluno_id) or []
         for item in dados:
-            disc, nota1, nota2, nota3, media = item
-            status = "Aprovado" if media >= 7 else ("Recuperação" if media >= 5 else "Reprovado")
-            cor = "#10b981" if media >= 7 else ("#f59e0b" if media >= 5 else "#ef4444")
+            id_nota = item["id_notas"]
+            disc = item["disciplina"]
+            nota1 = item["nota01"]
+            nota2 = item["nota02"]
+            nota3 = item["nota03"]
+            media_num = float(item["media"] or 0)
+
+            status = "Aprovado" if media_num >= 7 else ("Recuperação" if media_num >= 5 else "Reprovado")
+            cor = "#10b981" if media_num >= 7 else ("#f59e0b" if media_num >= 5 else "#ef4444")
 
             self.tabela.rows.append(
                 ft.DataRow(
                     cells=[
-                        ft.DataCell(ft.Text(disc, color="#f8fafc", weight=ft.FontWeight.W_500)),
+                        ft.DataCell(ft.Text(str(disc), color="#f8fafc", weight=ft.FontWeight.W_500)),
                         ft.DataCell(ft.Text(str(nota1), color="#cbd5e1")),
                         ft.DataCell(ft.Text(str(nota2), color="#cbd5e1")),
                         ft.DataCell(ft.Text(str(nota3), color="#cbd5e1")),
-                        ft.DataCell(ft.Text(str(media), color="#ffffff", weight=ft.FontWeight.BOLD)),
+                        ft.DataCell(ft.Text(f"{media_num:.2f}", color="#ffffff", weight=ft.FontWeight.BOLD)),
                         ft.DataCell(ft.Text(status, color=cor, weight=ft.FontWeight.BOLD)),
                         ft.DataCell(
                             ft.IconButton(
                                 ft.Icons.DELETE_OUTLINE,
                                 icon_color="#ef4444",
                                 tooltip="Excluir nota",
+                                on_click=(lambda e, id=id_nota: self.apagar(id)) if id_nota else None,
                             )
                         ),
                     ]

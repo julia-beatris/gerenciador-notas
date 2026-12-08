@@ -42,7 +42,7 @@ def main(pagina:ft.Page):
       if pagina.route == "/cadastronotas":
          tela_cadastro_notas = CadastronotasView(pagina)
          pagina.views.append(tela_cadastro_notas)
-                
+                     
        
       pagina.update()
 

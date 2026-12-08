@@ -51,8 +51,7 @@ class CadastroAlunoView(ft.View):
         focused_border_color="#3b82f6",
         color="#f8fafc",
         label_style=ft.TextStyle(color="#94a3b8"),
-        border_radius=10,
-        width=500
+        border_radius=10
         )
 
         self.campo_turma = ft.TextField(
