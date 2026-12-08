@@ -29,7 +29,7 @@ class Alunos:
             return False
 
     @staticmethod
-    def verificar(nome_aluno:str, turma:str, email:str) -> dict:
+    def verificar(nome_aluno:str, email:str) -> dict:
         conexao,cursor = Conexao().conectar()
 
         if conexao == None:
@@ -37,12 +37,11 @@ class Alunos:
             return None
 
         cursor.execute("""
-                         select nome_aluno, turma, email from tb_alunos
+                         select nome_aluno, email from tb_alunos
                          where nome_aluno = %s
-                         and turma = %s
                          and email = %s
                         """,
-                        [nome_aluno, turma, email])
+                        [nome_aluno, email])
 
         resultado= cursor.fetchone()
 
