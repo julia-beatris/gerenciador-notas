@@ -100,4 +100,4 @@ class AlunoLoginView(ft.View):
             
         
     async def ir_para_cadastro(self):
-        await self.pagina.push_route("/cadastroaluno")
+        await self.pagina.push_route("/cadastronotas")

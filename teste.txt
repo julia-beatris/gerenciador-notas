@@ -1,0 +1,94 @@
+import flet as ft
+from src.model.notas_model import Notas
+
+class CadastronotasView(ft.View):
+    def __init__(self,pagina:ft.Page):
+        super().__init__()
+
+        self.pagina= pagina
+
+        self.route= "/cadastronotas"
+    
+            
+        self.bgcolor = "#0f172a"
+        #self.window.width = 680
+        #self.window.height = 680
+        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        self.vertical_alignment = ft.MainAxisAlignment.CENTER   
+        self.padding = 30
+    
+        
+        logo=ft.Image("documents/logo_projeto_notas.png",width=600,height=300)
+
+    def tela_gerenciar_notas(pagina: ft.Page, aluno: tuple):
+        
+
+        aluno_id, nome_aluno, turma = aluno[0], aluno[1], aluno[2]
+
+        # Campos do formulário
+        disciplina = ft.TextField(label="Disciplina", bgcolor="#131c2e", color="white")
+        n1 = ft.TextField(label="Nota 1", bgcolor="#131c2e", color="white", width=150)
+        n2 = ft.TextField(label="Nota 2", bgcolor="#131c2e", color="white", width=150)
+        n3 = ft.TextField(label="Nota 3", bgcolor="#131c2e", color="white", width=150)
+
+        # Tabela de notas
+        tabela = ft.DataTable(
+            columns=[
+                ft.DataColumn(ft.Text("Disciplina")),
+                ft.DataColumn(ft.Text("N1")),
+                ft.DataColumn(ft.Text("N2")),
+                ft.DataColumn(ft.Text("N3")),
+                ft.DataColumn(ft.Text("Média")),
+                ft.DataColumn(ft.Text("Status")),
+                ft.DataColumn(ft.Text("Ação")),
+            ],
+            rows=[]
+        )
+
+        def carregar_notas():
+            tabela.rows.clear()
+            for item in Notas.listar(aluno_id):
+                id_nota, disc, nota1, nota2, nota3, media = item
+                status = "Aprovado" if media >= 7 else ("Recuperação" if media >= 5 else "Reprovado")
+                cor = "#10b981" if media >= 7 else ("#f59e0b" if media >= 5 else "#ef4444")
+
+                tabela.rows.append(
+                    ft.DataRow(cells=[
+                        ft.DataCell(ft.Text(disc)),
+                        ft.DataCell(ft.Text(str(nota1))),
+                        ft.DataCell(ft.Text(str(nota2))),
+                        ft.DataCell(ft.Text(str(nota3))),
+                        ft.DataCell(ft.Text(str(media))),
+                        ft.DataCell(ft.Text(status, color=cor)),
+                        ft.DataCell(ft.IconButton(ft.Icons.DELETE, icon_color="red", on_click=lambda e, id=id_nota: apagar(id))),
+                    ])
+                )
+            pagina.update()
+
+        def salvar(e):
+            if not disciplina.value:
+                return
+            Notas.cadastrar(aluno_id, disciplina.value.strip(), float(n1.value or 0), float(n2.value or 0), float(n3.value or 0))
+            disciplina.value = n1.value = n2.value = n3.value = ""
+            carregar_notas()
+
+        def apagar(id_nota):
+            Notas.excluir(id_nota)
+            carregar_notas()
+
+        # Montagem da tela em 3 blocos simples
+        pagina.add(
+            ft.Container(
+                bgcolor="#111827", padding=20, border_radius=12,
+                content=ft.Column([
+                    ft.Text(f"Aluno: {nome_aluno} (ID: #{aluno_id}) | Turma: {turma}", size=18, weight="bold"),
+                    disciplina,
+                    ft.Row([n1, n2, n3]),
+                    ft.ElevatedButton("Salvar Nota", bgcolor="#10b981", color="white", on_click=salvar),
+                    ft.Divider(),
+                    tabela
+                ])
+            )
+        )
+
+        carregar_notas()
