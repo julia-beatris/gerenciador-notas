@@ -13,7 +13,7 @@ class AlunoLoginView(ft.View):
         logo=ft.Image("documents/logo_projeto_notas.png",width=600,height=300)
 
         self.dados_usuario = pagina.session.store.get("usuario_logado")
-        nome_usuario = self.dados_usuario.get("login")
+        nome_usuario = self.dados_usuario.get("email")
 
         titulo = ft.Text(value=f"""Bem-vindo(a), {nome_usuario}""",color="#ffffff",
                                   font_family= "Arial",
