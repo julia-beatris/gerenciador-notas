@@ -3,6 +3,7 @@ from src.view.cadastro_professor_view import CadastroProfessorView
 from src.view.login_professor_view import ProfessoresLoginView
 from src.view.login_aluno_view import AlunoLoginView
 from src.view.cadastro_aluno_view import CadastroAlunoView
+from src.view.boletim_aluno_view import CadastronotasView
 
 def main(pagina:ft.Page):
 
@@ -37,7 +38,11 @@ def main(pagina:ft.Page):
       if pagina.route == "/cadastroaluno":
          tela_cadastro_aluno = CadastroAlunoView(pagina)
          pagina.views.append(tela_cadastro_aluno)
-                
+
+      if pagina.route == "/cadastronotas":
+         tela_cadastro_notas = CadastronotasView(pagina)
+         pagina.views.append(tela_cadastro_notas)
+                     
        
       pagina.update()
 

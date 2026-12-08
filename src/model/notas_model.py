@@ -38,11 +38,11 @@ class Notas:
             return False
         try:
             cursor.execute("""
-                SELECT disciplina, nota01, nota02, nota03, media
+                SELECT id_notas, disciplina, nota01, nota02, nota03, media
                 FROM tb_notas
                 WHERE id_aluno =%s;
                 """,
-                [ id_aluno])
+                [ id_aluno,])
             
             notas = cursor.fetchall()
             conexao.close()

@@ -2,102 +2,167 @@ import flet as ft
 from src.model.professores_model import Professores
 from src.view.cadastro_aluno_view import Alunos
 
+
 class AlunoLoginView(ft.View):
-    def __init__(self,pagina:ft.Page):
+    def __init__(self, pagina: ft.Page):
         super().__init__()
 
-        self.pagina= pagina
-        self.route= "/loginaluno"
+        self.pagina = pagina
+        self.route = "/loginaluno"
 
-        self.bgcolor = "#0f172a"
-        self.vertical_alignment="CENTER"
-        logo=ft.Image("documents/logo_projeto_notas.png",width=600,height=300)
+        self.bgcolor = "#090d16"
+        self.vertical_alignment = ft.MainAxisAlignment.CENTER
+        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        self.padding = 24
+        self.scroll = ft.ScrollMode.AUTO
+
+        logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
         self.dados_usuario = pagina.session.store.get("usuario_logado")
-        nome_usuario = self.dados_usuario.get("email")
+        nome_usuario = self.dados_usuario.get("email") if self.dados_usuario else "Professor"
 
-        titulo = ft.Text(value=f"""Bem-vindo(a), {nome_usuario}""",color="#ffffff",
-                                  font_family= "Arial",
-                                  weight=ft.FontWeight.BOLD,
-                                  size= 25)
-        subtitulo01= ft.Text(value="Localize um estudante pelo Nome Completo e E-mail para abrir seu boletim individual", color="#cccbcb",
-                                          font_family= "Arial",
-                                          size= 13)
-        titulo02= ft.Text(value="Localizar Aluno",color="#ffffff",
-                                  font_family= "Arial",
-                                  size= 18)
-        subtitulo_cad = ft.Text(value="O aluno não possui um cadastro?", color="#cccbcb",
-                                          font_family= "Arial",
-                                          size= 13)
-                
-      
-                
-        # Centraliza os componentes horizontalmente
-        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
-        
-            
-        
-        self.campo_nome= ft.TextField(label="Nome Completo do Aluno *",
-                                        bgcolor="#0f172a",
-                                        border_color="#334155",
-                                        focused_border_color="#3b82f6",
-                                        color="#f8fafc",
-                                        label_style=ft.TextStyle(color="#94a3b8"),
-                                        border_radius=10,
-                                        )
-        
-        self.campo_email= ft.TextField(label="E-mail do Aluno *",
-                                         bgcolor="#0f172a",
-                                        border_color="#334155",
-                                        focused_border_color="#3b82f6",
-                                        color="#f8fafc",
-                                        label_style=ft.TextStyle(color="#94a3b8"),
-                                        border_radius=10,
-                                        can_reveal_password=True,)
-        
-        self.botao_logar= ft.Button(content="Buscar Aluno e ver Notas",
-                                               icon=ft.Icons.PASTE,
-                                               bgcolor="#54A4FF",
-                                               color="#ffffff",
-                                               height=40,
-                                               on_click=self.logar
-                                               )
-                
+        titulo = ft.Text(
+            value=f"Bem-vindo(a), {nome_usuario}",
+            color="#f8fafc",
+            font_family="Arial",
+            weight=ft.FontWeight.BOLD,
+            size=22,
+            text_align=ft.TextAlign.CENTER,
+        )
+        subtitulo01 = ft.Text(
+            value="Localize um estudante pelo Nome Completo e E-mail para abrir seu boletim individual",
+            color="#94a3b8",
+            font_family="Arial",
+            size=13,
+            text_align=ft.TextAlign.CENTER,
+        )
+        titulo02 = ft.Text(
+            value="Localizar Aluno",
+            color="#e2e8f0",
+            font_family="Arial",
+            weight=ft.FontWeight.W_600,
+            size=16,
+        )
+        subtitulo_cad = ft.Text(
+            value="O aluno não possui um cadastro?",
+            color="#94a3b8",
+            font_family="Arial",
+            size=13,
+        )
+
+        self.campo_nome = ft.TextField(
+            label="Nome Completo do Aluno *",
+            hint_text="Ex: Maria Eduarda Nunes",
+            prefix_icon=ft.Icons.PERSON_SEARCH_OUTLINED,
+            bgcolor="#131c2e",
+            border_color="#2a364f",
+            focused_border_color="#3b82f6",
+            color="#f8fafc",
+            label_style=ft.TextStyle(color="#94a3b8"),
+            hint_style=ft.TextStyle(color="#64748b", size=13),
+            border_radius=10,
+            width=440,
+        )
+
+        self.campo_email = ft.TextField(
+            label="E-mail do Aluno *",
+            hint_text="Ex: maria.eduarda@aluno.edu.br",
+            prefix_icon=ft.Icons.EMAIL_OUTLINED,
+            bgcolor="#131c2e",
+            border_color="#2a364f",
+            focused_border_color="#3b82f6",
+            color="#f8fafc",
+            label_style=ft.TextStyle(color="#94a3b8"),
+            hint_style=ft.TextStyle(color="#64748b", size=13),
+            border_radius=10,
+            width=440,
+        )
+
+        self.botao_logar = ft.Button(
+            content="Buscar Aluno e ver Notas",
+            icon=ft.Icons.SEARCH,
+            bgcolor="#3b82f6",
+            color="#ffffff",
+            height=45,
+            width=440,
+            style=ft.ButtonStyle(
+                shape=ft.RoundedRectangleBorder(radius=10),
+            ),
+            on_click=self.logar,
+        )
+
         self.botao_cadastro = ft.TextButton(
-                on_click= self.ir_para_cadastro,
-                
-                content=ft.Text(
+            on_click=self.ir_para_cadastro,
+            content=ft.Text(
                 "Cadastrar um novo aluno",
-                # icon= ft.Icons.ADD_OUTLINED,
-                color="#94a3b8",
+                color="#60a5fa",
                 size=13,
+                weight=ft.FontWeight.W_500,
                 style=ft.TextStyle(
                     decoration=ft.TextDecoration.UNDERLINE,
-                    decoration_color="#94a3b8",
-                )))
+                    decoration_color="#60a5fa",
+                ),
+            ),
+        )
 
-        
-        self.controls=[logo, titulo, subtitulo01,titulo02,self.campo_nome, self.campo_email, self.botao_logar,subtitulo_cad,self.botao_cadastro]
+        card_busca = ft.Container(
+            bgcolor="#111827",
+            border=ft.Border.all(1, "#1e293b"),
+            border_radius=16,
+            padding=32,
+            width=504,
+            content=ft.Column(
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                spacing=14,
+                controls=[
+                    logo,
+                    titulo,
+                    subtitulo01,
+                    ft.Divider(color="#1e293b", height=10),
+                    titulo02,
+                    self.campo_nome,
+                    self.campo_email,
+                    ft.Container(height=4),
+                    self.botao_logar,
+                    ft.Row(
+                        alignment=ft.MainAxisAlignment.CENTER,
+                        spacing=4,
+                        controls=[subtitulo_cad, self.botao_cadastro],
+                    ),
+                ],
+            ),
+        )
 
-    async def logar(self):
-            email= self.campo_email.value
-            nome_aluno= self.campo_nome.value
+        self.controls = [card_busca]
 
-            resultado= Alunos().verificar(email=email,nome_aluno=nome_aluno)
+    async def logar(self, e):
+        email = self.campo_email.value.strip()
+        nome_aluno = self.campo_nome.value.strip()
 
-            if email == "" or nome_aluno== "":
-                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Preencha todos os campos!!",color="#000000"),bgcolor="#edfabe"))
-                return 
+        if email == "" or nome_aluno == "":
+            self.pagina.show_dialog(
+                ft.SnackBar(content=ft.Text("Preencha todos os campos!!", color="#000000"), bgcolor="#edfabe")
+            )
+            return
 
-            
-            if resultado: 
-                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!",color="#000000"),bgcolor="#befacb"))
-                self.pagina.session.store.set("usuario_logado",resultado)
-                await self.ir_para_cadastro()
-            
-            else:
-                self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Erro ao fazer o login.Entre em contato com o adiministrador!!",color="#000000"),bgcolor="#ffb2b2"))
-            
-        
-    async def ir_para_cadastro(self):
+        resultado = Alunos().verificar(email=email, nome_aluno=nome_aluno)
+
+        if resultado:
+            self.pagina.session.store.set("aluno_selecionado", resultado)
+            self.pagina.show_dialog(
+                ft.SnackBar(content=ft.Text("Aluno localizado com sucesso!!", color="#000000"), bgcolor="#befacb")
+            )
+            await self.ir_para_cadastro_notas()
+        else:
+            self.pagina.show_dialog(
+                ft.SnackBar(
+                    content=ft.Text("Aluno não encontrado. Verifique os dados ou cadastre o aluno!!", color="#000000"),
+                    bgcolor="#ffb2b2",
+                )
+            )
+
+    async def ir_para_cadastro(self, e=None):
         await self.pagina.push_route("/cadastroaluno")
+
+    async def ir_para_cadastro_notas(self, e=None):
+        await self.pagina.push_route("/cadastronotas")
