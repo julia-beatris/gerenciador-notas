@@ -5,23 +5,24 @@ from src.view.login_aluno_view import AlunoLoginView
 from src.view.cadastro_aluno_view import CadastroAlunoView
 from src.view.boletim_aluno_view import CadastronotasView
 
-def main(pagina:ft.Page):
+def main(pagina: ft.Page):
 
+   # Tamanho padrão da janela
    ALTURA = 900
    LARGURA = 1500
 
-   pagina.title = "Projeto 17 • Cadastro do Professor"
+   pagina.title = "Projeto 17 • Gerenciador de Notas"
    pagina.bgcolor = "#000000"
-   pagina.window.height = ALTURA #alterando a altura da janela
-   pagina.window.width= LARGURA #alterando a largura da janela
+   pagina.window.height = ALTURA
+   pagina.window.width = LARGURA
+
+   # Conta para deixar a janela centralizada no monitor (1920x1080)
    pagina.window.left = 1920/2 - LARGURA/2
    pagina.window.top = 1080/2 - ALTURA/2
 
-
-
- 
-   def roteamento(e= None):
-      pagina.views.clear()
+   # Função que controla a troca de telas do sistema
+   def roteamento(e=None):
+      pagina.views.clear() # limpa a tela anterior antes de abrir a próxima
 
       if pagina.route == "/cadastro":
          tela_cadastro_professor = CadastroProfessorView(pagina)
@@ -43,13 +44,13 @@ def main(pagina:ft.Page):
          tela_cadastro_notas = CadastronotasView(pagina)
          pagina.views.append(tela_cadastro_notas)
                      
-       
       pagina.update()
 
+   # Ativa o monitoramento das rotas e já abre direto no cadastro do professor
    pagina.on_route_change = roteamento
    roteamento()
    pagina.navigate("/cadastro")
 
 
-
+# Inicia o app
 ft.run(main)

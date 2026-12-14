@@ -9,12 +9,14 @@ class CadastroAlunoView(ft.View):
         self.pagina = pagina
         self.route = "/cadastroaluno"
 
+        # Configurações visuais e alinhamento da tela
         self.bgcolor = "#090d16"
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.padding = 24
         self.scroll = ft.ScrollMode.AUTO
 
+        # Logo e textos do cabeçalho
         logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
         titulo = ft.Text(
@@ -40,7 +42,7 @@ class CadastroAlunoView(ft.View):
             size=13,
         )
 
-        # Campos de entrada
+        # Campos do formulário de cadastro do aluno
         self.campo_nome = ft.TextField(
             hint_text="Ex: Maria Eduarda Nunes",
             prefix_icon=ft.Icons.PERSON_OUTLINE,
@@ -77,6 +79,7 @@ class CadastroAlunoView(ft.View):
             width=440,
         )
 
+        # Botão para salvar o aluno e link para voltar à tela de busca
         self.botao_cadastrar = ft.Button(
             content="Salvar Aluno",
             on_click=self.cadastrar,
@@ -104,6 +107,7 @@ class CadastroAlunoView(ft.View):
             ),
         )
 
+        # Agrupa os campos com seus respectivos rótulos (labels)
         cor_label = "#cbd5e1"
         campos_coluna = ft.Column(
             spacing=14,
@@ -133,6 +137,7 @@ class CadastroAlunoView(ft.View):
             ],
         )
 
+        # Card principal que junta todos os elementos na tela
         card_cadastro = ft.Container(
             bgcolor="#111827",
             border=ft.Border.all(1, "#1e293b"),
@@ -161,11 +166,13 @@ class CadastroAlunoView(ft.View):
 
         self.controls = [card_cadastro]
 
+    # Pega os dados digitados e salva o novo aluno no banco
     async def cadastrar(self, e=None):
         nome_aluno = self.campo_nome.value
         turma = self.campo_turma.value
         email = self.campo_email.value
 
+        # Avisa se algum campo ficou vazio
         if nome_aluno == "" or turma == "" or email == "":
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Preencha todos os campos!!", color="#000000"), bgcolor="#edfabe")
@@ -186,5 +193,6 @@ class CadastroAlunoView(ft.View):
                 )
             )
 
+    # Volta para a tela de busca/login do aluno
     async def ir_para_login(self, e=None):
         await self.pagina.push_route("/loginaluno")
