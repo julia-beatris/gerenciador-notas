@@ -10,6 +10,7 @@ class AlunoLoginView(ft.View):
         self.pagina = pagina
         self.route = "/loginaluno"
 
+        # Configurações visuais e alinhamento da tela
         self.bgcolor = "#090d16"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
@@ -18,9 +19,11 @@ class AlunoLoginView(ft.View):
 
         logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
+        # Pega o e-mail do professor que foi salvo na sessão durante o login
         self.dados_usuario = pagina.session.store.get("usuario_logado")
         nome_usuario = self.dados_usuario.get("email") if self.dados_usuario else "Professor"
 
+        # Textos de boas-vindas e instruções da tela
         titulo = ft.Text(
             value=f"Bem-vindo(a), {nome_usuario}",
             color="#f8fafc",
@@ -50,6 +53,7 @@ class AlunoLoginView(ft.View):
             size=13,
         )
 
+        # Campos de busca do aluno
         self.campo_nome = ft.TextField(
             label="Nome Completo do Aluno *",
             hint_text="Ex: Maria Eduarda Nunes",
@@ -78,6 +82,7 @@ class AlunoLoginView(ft.View):
             width=440,
         )
 
+        # Botão de busca e link para cadastrar um novo aluno
         self.botao_logar = ft.Button(
             content="Buscar Aluno e ver Notas",
             icon=ft.Icons.SEARCH,
@@ -105,6 +110,7 @@ class AlunoLoginView(ft.View):
             ),
         )
 
+        # Card central com o formulário de pesquisa
         card_busca = ft.Container(
             bgcolor="#111827",
             border=ft.Border.all(1, "#1e293b"),
@@ -135,10 +141,12 @@ class AlunoLoginView(ft.View):
 
         self.controls = [card_busca]
 
+    # Busca o aluno no banco usando o nome e e-mail digitados
     async def logar(self, e):
         email = self.campo_email.value.strip()
         nome_aluno = self.campo_nome.value.strip()
 
+        # Verifica se algum campo ficou em branco
         if email == "" or nome_aluno == "":
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Preencha todos os campos!!", color="#000000"), bgcolor="#edfabe")
@@ -148,6 +156,7 @@ class AlunoLoginView(ft.View):
         resultado = Alunos().verificar(email=email, nome_aluno=nome_aluno)
 
         if resultado:
+            # Guarda os dados do aluno encontrado na sessão para abrir o boletim dele
             self.pagina.session.store.set("aluno_selecionado", resultado)
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Aluno localizado com sucesso!!", color="#000000"), bgcolor="#befacb")
@@ -161,6 +170,7 @@ class AlunoLoginView(ft.View):
                 )
             )
 
+    # Funções de navegação entre telas
     async def ir_para_cadastro(self, e=None):
         await self.pagina.push_route("/cadastroaluno")
 

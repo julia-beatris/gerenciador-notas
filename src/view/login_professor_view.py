@@ -9,12 +9,14 @@ class ProfessoresLoginView(ft.View):
         self.pagina = pagina
         self.route = "/login"
 
+        # Configurações visuais e alinhamento da tela
         self.bgcolor = "#090d16"
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.padding = 24
         self.scroll = ft.ScrollMode.AUTO
 
+        # Logo e textos de cabeçalho
         logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
         titulo = ft.Text(
@@ -40,6 +42,7 @@ class ProfessoresLoginView(ft.View):
             size=13,
         )
 
+        # Campos de entrada (e-mail e senha)
         self.campo_email = ft.TextField(
             label="E-mail do Professor",
             hint_text="professor@escola.edu.br",
@@ -70,6 +73,7 @@ class ProfessoresLoginView(ft.View):
             width=400,
         )
 
+        # Botão principal de login e link para a tela de cadastro
         self.botao_logar = ft.Button(
             content="Entrar como professor",
             icon=ft.Icons.LOGIN,
@@ -97,6 +101,7 @@ class ProfessoresLoginView(ft.View):
             ),
         )
 
+        # Card central que agrupa todo o formulário
         card_login = ft.Container(
             bgcolor="#111827",
             border=ft.Border.all(1, "#1e293b"),
@@ -126,10 +131,12 @@ class ProfessoresLoginView(ft.View):
 
         self.controls = [card_login]
 
+    # Valida os campos e verifica o login no banco de dados
     async def logar(self, e=None):
         email = self.campo_email.value
         senha = self.campo_senha.value
 
+        # Avisa se algum campo ficou vazio
         if email == "" or senha == "":
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Preencha todos os campos!!", color="#000000"), bgcolor="#edfabe")
@@ -142,6 +149,7 @@ class ProfessoresLoginView(ft.View):
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Login efetuado com sucesso!!", color="#000000"), bgcolor="#befacb")
             )
+            # Salva os dados do professor na sessão para usar nas próximas telas
             self.pagina.session.store.set("usuario_logado", resultado)
             await self.ir_para_login_aluno()
         else:
@@ -152,11 +160,9 @@ class ProfessoresLoginView(ft.View):
                 )
             )
 
+    # Funções de navegação entre rotas
     async def ir_para_login_aluno(self, e=None):
         await self.pagina.push_route("/loginaluno")
 
     async def ir_para_cadastro_profesor(self, e=None):
         await self.pagina.push_route("/cadastro")
-
-
-

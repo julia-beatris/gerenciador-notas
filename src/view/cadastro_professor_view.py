@@ -9,12 +9,14 @@ class CadastroProfessorView(ft.View):
         self.pagina = pagina
         self.route = "/cadastro"
 
+        # Configurações visuais e centralização da tela
         self.bgcolor = "#090d16"
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.padding = 24
         self.scroll = ft.ScrollMode.AUTO
 
+        # Logo e textos do cabeçalho
         logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
         titulo = ft.Text(
@@ -40,7 +42,7 @@ class CadastroProfessorView(ft.View):
             size=13,
         )
 
-        # Campos de entrada
+        # Campos do formulário de cadastro
         self.campo_nome = ft.TextField(
             hint_text="Ex: Prof. Carlos Eduardo Mendes",
             prefix_icon=ft.Icons.PERSON_OUTLINE,
@@ -105,6 +107,7 @@ class CadastroProfessorView(ft.View):
             width=250,
         )
 
+        # Botão de salvar e link para voltar ao login
         self.botao_cadastrar = ft.Button(
             content="Cadastrar Professor",
             icon=ft.Icons.PERSON_ADD,
@@ -132,6 +135,7 @@ class CadastroProfessorView(ft.View):
             ),
         )
 
+        # Organiza os campos com seus títulos (labels) lado a lado
         cor_label = "#cbd5e1"
         coluna_botoes = ft.Column(
             spacing=14,
@@ -187,6 +191,7 @@ class CadastroProfessorView(ft.View):
             ],
         )
 
+        # Card principal que junta todos os elementos na tela
         card_cadastro = ft.Container(
             bgcolor="#111827",
             border=ft.Border.all(1, "#1e293b"),
@@ -215,6 +220,7 @@ class CadastroProfessorView(ft.View):
 
         self.controls = [card_cadastro]
 
+    # Pega os dados digitados e envia para cadastrar no banco
     def cadastrar(self, e=None):
         nome = self.campo_nome.value
         email = self.campo_email.value
@@ -222,6 +228,7 @@ class CadastroProfessorView(ft.View):
         senha_novamente = self.campo_senha_novamente.value
         disciplina = self.campo_disciplina.value
 
+        # Checa se algum campo ficou vazio antes de salvar
         if nome == "" or email == "" or senha == "" or senha_novamente == "" or disciplina == "":
             self.pagina.show_dialog(
                 ft.SnackBar(content=ft.Text("Preencha todos os campos!!", color="#000000"), bgcolor="#edfabe")
@@ -242,6 +249,7 @@ class CadastroProfessorView(ft.View):
                 )
             )
 
+    # Vai para a tela de login do professor
     async def ir_para_login(self, e=None):
         await self.pagina.push_route("/login")
 

@@ -8,6 +8,8 @@ class CadastronotasView(ft.View):
 
         self.pagina = pagina
         self.route = "/cadastronotas"
+
+        # Configurações visuais e centralização da tela
         self.bgcolor = "#090d16"
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
@@ -16,6 +18,7 @@ class CadastronotasView(ft.View):
 
         logo = ft.Image("documents/logo_projeto_notas.png", width=220, height=110)
 
+        # Pega os dados do aluno que foi selecionado na tela anterior (ou usa um de teste se abrir direto)
         aluno = self.pagina.session.store.get("aluno_selecionado") or {
             "id_aluno": 1,
             "nome_aluno": "Aluno Teste",
@@ -23,7 +26,7 @@ class CadastronotasView(ft.View):
         }
         print("DADOS DO ALUNO VINDOS DO BANCO:", aluno)
 
-        # Busca o ID e a Turma aceitando diferentes variações de nomes de colunas
+        # Busca o ID, nome e turma aceitando diferentes nomes de colunas do banco
         self.aluno_id = (
             aluno.get("id_aluno")
             or aluno.get("id_alunos")
@@ -45,6 +48,7 @@ class CadastronotasView(ft.View):
             or "Sem turma"
         )
 
+        # Pega a primeira letra do nome do aluno para fazer o avatar
         inicial = self.nome_aluno[0].upper() if self.nome_aluno else "A"
 
         self.avatar = ft.Container(
@@ -64,6 +68,7 @@ class CadastronotasView(ft.View):
             color="#f8fafc",
         )
 
+        # Etiquetas com o ID e a turma do aluno
         self.info_aluno = ft.Row(
             spacing=8,
             controls=[
@@ -82,6 +87,7 @@ class CadastronotasView(ft.View):
             ],
         )
 
+        # Campos para lançar a disciplina e as 3 notas
         self.disciplina = ft.TextField(
             label="Disciplina",
             hint_text="Ex: Programação Orientada a Objetos",
@@ -123,6 +129,7 @@ class CadastronotasView(ft.View):
             expand=True,
         )
 
+        # Botão para salvar as notas no banco
         self.botao_salvar = ft.Container(
             content=ft.Row(
                 alignment=ft.MainAxisAlignment.CENTER,
@@ -139,6 +146,7 @@ class CadastronotasView(ft.View):
             on_click=self.salvar,
         )
 
+        # Tabela onde aparece o boletim do aluno
         self.tabela = ft.DataTable(
             expand=True,
             heading_row_color="#162033",
@@ -155,6 +163,7 @@ class CadastronotasView(ft.View):
             rows=[],
         )
 
+        # Card principal juntando cabeçalho, formulário de notas e a tabela
         self.controls = [
             ft.Container(
                 bgcolor="#111827",
@@ -190,8 +199,10 @@ class CadastronotasView(ft.View):
             )
         ]
 
+        # Já carrega as notas do aluno assim que a tela abre
         self.carregar_notas()
 
+    # Busca as notas no banco e monta as linhas da tabela
     def carregar_notas(self):
         self.tabela.rows.clear()
         dados = Notas.recuperar_todos(self.aluno_id) or []
@@ -203,9 +214,11 @@ class CadastronotasView(ft.View):
             nota3 = item["nota03"]
             media_num = float(item["media"] or 0)
 
+            # Define a situação e a cor conforme a média
             status = "Aprovado" if media_num >= 7 else ("Recuperação" if media_num >= 5 else "Reprovado")
             cor = "#10b981" if media_num >= 7 else ("#f59e0b" if media_num >= 5 else "#ef4444")
 
+            # Adiciona uma nova linha na tabela do boletim com as notas, média, situação e botão de apagar
             self.tabela.rows.append(
                 ft.DataRow(
                     cells=[
@@ -216,6 +229,7 @@ class CadastronotasView(ft.View):
                         ft.DataCell(ft.Text(f"{media_num:.2f}", color="#ffffff", weight=ft.FontWeight.BOLD)),
                         ft.DataCell(ft.Text(status, color=cor, weight=ft.FontWeight.BOLD)),
                         ft.DataCell(
+                            # Botão de lixeira para excluir essa nota específica pelo ID
                             ft.IconButton(
                                 ft.Icons.DELETE_OUTLINE,
                                 icon_color="#ef4444",
@@ -228,6 +242,7 @@ class CadastronotasView(ft.View):
             )
         self.pagina.update()
 
+    # Calcula a média, salva a nota no banco e limpa os campos
     def salvar(self, e):
         if not self.disciplina.value:
             return
@@ -246,12 +261,14 @@ class CadastronotasView(ft.View):
             media,
         )
 
+        # Limpa o formulário e atualiza a tabela
         self.disciplina.value = ""
         self.n1.value = ""
         self.n2.value = ""
         self.n3.value = ""
         self.carregar_notas()
 
+    # Apaga uma linha de nota do banco e recarrega a tabela
     def apagar(self, id_nota):
         Notas.excluir(id_nota)
         self.carregar_notas()
